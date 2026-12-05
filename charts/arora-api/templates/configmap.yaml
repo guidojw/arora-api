@@ -2,9 +2,6 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: config
-  annotations:
-    helm.sh/hook: pre-install
-    helm.sh/hook-delete-policy: keep
   labels:
     {{- include "arora-api.labels" . | nindent 4 }}
 data:
@@ -12,11 +9,11 @@ data:
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const applicationConfig = {
-        skippedRanks: [2, 99],
-        unbannableRanks: [99, [103]],
-        undemotableRanks: [2, 99, [103]],
-        unexilableRanks: [99, [103]],
-        unpromotableRanks: [[1, 2], 99, [102]]
+        skippedRanks: {{ toJson .Values.config.skippedRanks }},
+        unbannableRanks: {{ toJson .Values.config.unbannableRanks }},
+        undemotableRanks: {{ toJson .Values.config.undemotableRanks }},
+        unexilableRanks: {{ toJson .Values.config.unexilableRanks }},
+        unpromotableRanks: {{ toJson .Values.config.unpromotableRanks }}
     };
     exports.default = applicationConfig;
   cron.js: |
@@ -25,15 +22,19 @@ data:
     const util_1 = require("../util");
     const { TYPES } = util_1.constants;
     const cronConfig = {
+    {{- if .Values.config.jobs.acceptJoinRequests.enabled }}
         acceptJoinRequestsJob: {
             expression: '*/5 * * * *', // https://crontab.guru/#*/30_*_*_*_*
             job: TYPES.AcceptJoinRequestsJob,
-            args: [1018818]
+            args: [{{ .Values.config.groupId | int64 }}]
         },
+    {{- end }}
+    {{- if .Values.config.jobs.healthCheck.enabled }}
         healthCheckJob: {
             expression: '*/5 * * * *', // https://crontab.guru/#*/5_*_*_*_*
             job: TYPES.HealthCheckJob,
             args: ['main']
-        }
+        },
+    {{- end }}
     };
     exports.default = cronConfig;

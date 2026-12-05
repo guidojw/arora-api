@@ -82,6 +82,20 @@ migrationJob:
     helm.sh/hook: pre-install,pre-upgrade
     helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
 
+# Rendered into the config ConfigMap that overrides dist/configs/{application,cron}.js.
+config:
+  groupId: 1018818
+  skippedRanks: [2, 99]
+  unbannableRanks: [99, [103]]
+  undemotableRanks: [2, 99, [103]]
+  unexilableRanks: [99, [103]]
+  unpromotableRanks: [[1, 2], 99, [102]]
+  jobs:
+    acceptJoinRequests:
+      enabled: true
+    healthCheck:
+      enabled: true
+
 resources: {}
   # We usually recommend not to specify default resources and to leave this as a conscious
   # choice for the user. This also increases chances charts run on environments with little
