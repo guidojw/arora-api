@@ -166,13 +166,13 @@ env:
 - name: PORT
   value: "80"
 - name: POSTGRES_HOST
-  value: arora-api-postgresql.{{ .Release.Namespace }}.svc.cluster.local
+  value: postgres-cnpg-rw.{{ .Release.Namespace }}.svc.cluster.local
 - name: POSTGRES_USER
   value: arora
 - name: POSTGRES_PASSWORD
   valueFrom:
     secretKeyRef:
-      name: postgres-auth
+      name: postgres-cnpg-app
       key: password
 - name: REDIS_HOST
   value: redis://arora-api-redis.{{ .Release.Namespace }}.svc.cluster.local
@@ -266,29 +266,11 @@ extraObjects:
     tls:
       secretName: {{ include "arora-api.fullname" . }}-cert
 
-postgresql:
-  global:
-    security:
-      allowInsecureImages: true
-
-  image:
-    repository: bitnamilegacy/postgresql
-    pullSecrets:
-    - name: docker-pull
-
-  auth:
-    username: arora
-    database: arora_api
-    existingSecret: postgres-auth
-
-  primary:
-    initdb:
-      scripts:
-        00_grant_role.sql: |
-          GRANT CONNECT ON DATABASE arora_api TO arora;
-
-    persistence:
-      storageClass: local-path-retain
+postgresCluster:
+  instances: 1
+  storage:
+    storageClass: ssd-retain
+    size: 8Gi
 
 redis:
   global:
