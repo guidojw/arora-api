@@ -283,3 +283,6 @@ redis:
 
   auth:
     existingSecret: redis-auth
+
+  persistence:
+    enabled: false
