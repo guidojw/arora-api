@@ -32,6 +32,8 @@ helm upgrade --install --debug --atomic -f charts/arora-api/values.yaml -n <name
 
 The initial installation has to be done with the migration job disabled, add `--set hooks.dbMigrate.enabled=false`.
 
+The `config` ConfigMap overrides the application and cron config. Set the Roblox group ID per environment by adding `--set config.groupId=<group_id>` to the install/upgrade command (default `1018818`); every upgrade without it resets the group ID to the default. The rank lists (`config.skippedRanks` etc.) can be overridden the same way, and pods restart automatically when the config changes.
+
 The CloudNativePG cluster `postgres-cnpg` generates its own credentials in the `postgres-cnpg-app` secret.
 Get the username and password with:
 
