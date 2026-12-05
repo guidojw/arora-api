@@ -1,0 +1,15 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: postgres-cnpg
+  labels:
+    {{- include "arora-api.labels" . | nindent 4 }}
+spec:
+  instances: {{ .Values.postgresCluster.instances }}
+  storage:
+    storageClass: {{ .Values.postgresCluster.storage.storageClass }}
+    size: {{ .Values.postgresCluster.storage.size }}
+  bootstrap:
+    initdb:
+      database: arora_api
+      owner: arora
