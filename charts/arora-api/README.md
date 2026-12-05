@@ -1,11 +1,5 @@
 # arora-api
 
-Create the `postgres-auth` secret with:
-
-```sh
-kubectl create secret generic postgres-auth -n <namespace> --from-literal=postgres-password=<postgres_password> --from-literal=password=<password>
-
-```
 Create the `redis-auth` secret with:
 
 ```sh
@@ -38,10 +32,18 @@ helm upgrade --install --debug --atomic -f charts/arora-api/values.yaml -n <name
 
 The initial installation has to be done with the migration job disabled, add `--set hooks.dbMigrate.enabled=false`.
 
+The CloudNativePG cluster `postgres-cnpg` generates its own credentials in the `postgres-cnpg-app` secret.
+Get the username and password with:
+
+```sh
+kubectl get secret postgres-cnpg-app -n <namespace> -o jsonpath='{.data.username}' | base64 -d
+kubectl get secret postgres-cnpg-app -n <namespace> -o jsonpath='{.data.password}' | base64 -d
+```
+
 Port forward to the PostgreSQL service using:
 
 ```sh
-kubectl port-forward -n <namespace> svc/arora-api-postgresql <host_port>:5432
+kubectl port-forward -n <namespace> svc/postgres-cnpg-rw <host_port>:5432
 ```
 
 Database restore instructions can be found at the [`postgres-backup` documentation](https://github.com/guidojw/maia/tree/main/postgres-backup).
