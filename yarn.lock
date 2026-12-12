@@ -1370,7 +1370,7 @@ __metadata:
     express: "npm:^5.1.0"
     express-rate-limit: "npm:^8.5.1"
     express-validator: "npm:^7.0.1"
-    helmet: "npm:^8.1.0"
+    helmet: "npm:^9.0.0"
     hpp: "npm:^0.2.3"
     inversify: "npm:^6.0.1"
     inversify-express-utils: "npm:^6.4.3"
@@ -3083,10 +3083,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"helmet@npm:^8.1.0":
-  version: 8.1.0
-  resolution: "helmet@npm:8.1.0"
-  checksum: 10c0/94d3a7ebc88dbda1421635bdf33f00724adb5252269e93c5ab296ec0db11336d01265659ad3739ab1a1e881fb23a686ff7e788aac6a5fb929285134f157df763
+"helmet@npm:^9.0.0":
+  version: 9.0.0
+  resolution: "helmet@npm:9.0.0"
+  checksum: 10c0/42e58dc4521550e026bb0c3d3c316cdea276c5b93bfe3969bef5d96fc2043b378a7ffab306be8984a2ceae4d9e4fc089087bfec49e6fabf71e358b985ad1f2fb
   languageName: node
   linkType: hard
 
