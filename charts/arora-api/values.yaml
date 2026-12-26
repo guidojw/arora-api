@@ -243,7 +243,7 @@ extraObjects:
     dnsNames:
     - "{{ .Values.ingressHost }}"
     issuerRef:
-      name: letsencrypt-production
+      name: letsencrypt-cloudflare-production
       kind: ClusterIssuer
 - |
   apiVersion: traefik.io/v1alpha1
