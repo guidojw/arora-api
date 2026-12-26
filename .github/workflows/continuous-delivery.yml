@@ -113,7 +113,7 @@ jobs:
     name: Continuous Integration
     needs: [metadata, merge]
     if: fromJSON(needs.metadata.outputs.has_diff)
-    uses: guidojw/arora-api/.github/workflows/continuous-integration.yml@staging
+    uses: guidojw/arora-api/.github/workflows/continuous-integration.yml@9db61ce0ecf298c206a329ae2a9f44a567292dce # staging
     with:
       sha: ${{ needs.merge.outputs.sha }}
 
@@ -121,7 +121,7 @@ jobs:
     name: Publish Image
     needs: [metadata, merge]
     if: fromJSON(needs.metadata.outputs.has_diff)
-    uses: guidojw/arora-api/.github/workflows/publish-image.yml@staging
+    uses: guidojw/arora-api/.github/workflows/publish-image.yml@9db61ce0ecf298c206a329ae2a9f44a567292dce # staging
     with:
       sha: ${{ needs.merge.outputs.sha }}
     secrets:
